@@ -1,0 +1,19 @@
+name: Docker CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repo'yu çek
+        uses: actions/checkout@v3
+
+      - name: Docker image build et
+        run: docker build -t knka-site .
+
+      - name: Container çalıştır
+        run: docker run -d -p 8080:80 knka-site
